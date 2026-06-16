@@ -34,8 +34,8 @@ jobs:
 
       - name: Run Newman collection
         run: |
-          npx newman run collections/my-collection.json \
-            -e environments/my-environment.json \
+          npx newman run api_collections/RestFulBooker.collection.json \
+            -e environments/RestFulBooker.environment.json \
             -r cli,htmlextra \
             --reporter-htmlextra-export reports/report.html
 
