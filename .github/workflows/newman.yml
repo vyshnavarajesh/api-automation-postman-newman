@@ -1,0 +1,48 @@
+name: Newman Postman Collection Execution
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  run-newman:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm' 
+
+      # Installs project dependencies + explicitly ensures Newman ecosystem is ready
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install -g newman newman-reporter-htmlextra
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run Newman collection
+        run: |
+          npx newman run collections/my-collection.json \
+            -e environments/my-environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export reports/report.html
+
+      # 'if: always()' ensures reports are uploaded even if Newman tests fail
+      - name: Upload HTML report artifact
+        if: always() 
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-html-report-${{ github.run_id }}
+          path: reports/report.html

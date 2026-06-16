@@ -1,0 +1,12 @@
+{
+    "name":"api-postman-tests",
+    "version": "1.0.0",
+    "scripts": {
+        "run:newman":"newman run apiCollection/RestFulBooker.collection.json -e environments/RestFulBooker.environment.json -r cli,htnlextra --reporter-htmlextra-export reports/report.html"
+    },
+    "devDependencies": {
+        "newman":"6.2.2",
+        "newman-reporter-htmlextra": "1.23.1"
+    }
+
+}

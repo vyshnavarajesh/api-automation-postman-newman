@@ -1,0 +1,45 @@
+{
+	"id": "a70c7e49-5870-4c55-8634-4ca3934abccb",
+	"name": "RestFulEnv",
+	"values": [
+		{
+			"key": "tokenValue",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "commonTests",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "booking_id",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "booking_firstName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "booking_lastName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "booking_totalprice",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-06-16T11:32:34.364Z",
+	"_postman_exported_using": "Postman/10.24.27"
+}
