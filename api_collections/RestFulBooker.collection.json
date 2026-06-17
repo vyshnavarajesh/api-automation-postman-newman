@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "f6d9fabc-ab73-4eb1-84ee-246caff1aff3",
 		"name": "RestFulBooker_Collection",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
 		"_exporter_id": "5682764",
 		"_collection_link": "https://grey-shuttle-1933.postman.co/workspace/Team-Workspace~181ee7c7-cb3d-4816-8f06-2dd1a2b7837d/collection/5682764-f6d9fabc-ab73-4eb1-84ee-246caff1aff3?action=share&source=collection_link&creator=5682764"
 	},
@@ -59,7 +59,6 @@
 							"    pm.expect(pm.response.responseTime).to.be.below(500);",
 							"});",
 							"",
-							"",
 							"}",
 							"",
 							"pm.environment.set(\"commonTests\",commonTests.toString());",
@@ -82,18 +81,7 @@
 					"mode": "raw",
 					"raw": "{\n    \"username\" : \"admin\",\n    \"password\" : \"password123\"\n}"
 				},
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/auth",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"auth"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/auth"
 			},
 			"response": []
 		},
@@ -116,7 +104,6 @@
 							"pm.environment.set(\"booking_firstName\",responseJson.booking.firstname);",
 							"pm.environment.set(\"booking_lastName\",responseJson.booking.lastname);",
 							"pm.environment.set(\"booking_totalprice\",responseJson.booking.totalprice);",
-							"",
 							"",
 							"",
 							"pm.test(\"response schema validation for create_booking API\", function(){",
@@ -158,7 +145,8 @@
 							"          ]",
 							"        },",
 							"        \"additionalneeds\": {",
-							"          \"type\": \"string\"",
+							"          \"type\": \"array\",",
+							"          \"items\":[{\"type\":\"string\"}]",
 							"        }",
 							"      },",
 							"      \"required\": [",
@@ -228,20 +216,9 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"firstname\" : \"{{$randomFirstName}}\",\n    \"lastname\" : \"{{$randomLastName}}\",\n    \"totalprice\" : {{randomNum}},\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2020-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\",\n    \"additionalproperties\" : \"TV\"\n}"
+					"raw": "{\n    \"firstname\" : \"{{$randomFirstName}}\",\n    \"lastname\" : \"{{$randomLastName}}\",\n    \"totalprice\" : {{randomNum}},\n    \"depositpaid\" : {{$randomBoolean}},\n    \"bookingdates\" : {\n        \"checkin\" : \"2026-07-01\",\n        \"checkout\" : \"2026-07-06\"\n    },\n    \"additionalneeds\" : [\"Breakfast\",\"TV\",\"Pool\"],\n    \"additionalproperties\" : \"TV\"\n}"
 				},
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking"
 			},
 			"response": []
 		},
@@ -253,6 +230,7 @@
 					"script": {
 						"exec": [
 							"eval(pm.environment.get(\"commonTests\"))();",
+							"",
 							"",
 							"pm.test(\"response schema validation for getAllbooking_API\", function(){",
 							"",
@@ -285,18 +263,7 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking"
 			},
 			"response": []
 		},
@@ -314,8 +281,11 @@
 							"pm.test(\"validate booking info in GET Booking API\", function(){",
 							"    pm.expect(responseJson.firstname).to.include(pm.environment.get(\"booking_firstName\"));",
 							"     pm.expect(responseJson.lastname).to.include(pm.environment.get(\"booking_lastName\"));",
+							"     pm.expect(responseJson.totalprice).to.include(pm.environment.get(\"booking_totalprice\"));",
+							"     ",
 							"})",
 							"",
+							"//console.log(responseJson.bookingdates.checkin);",
 							"",
 							"pm.test(\"response schema validation for get_booking API\", function(){",
 							"",
@@ -350,7 +320,7 @@
 							"      ]",
 							"    },",
 							"    \"additionalneeds\": {",
-							"      \"type\": \"string\"",
+							"      \"type\": \"array\"",
 							"    }",
 							"  },",
 							"  \"required\": [",
@@ -375,19 +345,7 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		},
@@ -401,130 +359,9 @@
 							"eval(pm.environment.get(\"commonTests\"))();",
 							"",
 							"",
-							"pm.test(\"response schema validation for create_booking API\", function(){",
+							"pm.test(\"response schema validation for update_booking API\", function(){",
 							"",
-							"    const create_booking_API_schema= {",
-							"  \"type\": \"object\",",
-							"  \"properties\": {",
-							"    \"bookingid\": {",
-							"      \"type\": \"integer\"",
-							"    },",
-							"    \"booking\": {",
-							"      \"type\": \"object\",",
-							"      \"properties\": {",
-							"        \"firstname\": {",
-							"          \"type\": \"string\"",
-							"        },",
-							"        \"lastname\": {",
-							"          \"type\": \"string\"",
-							"        },",
-							"        \"totalprice\": {",
-							"          \"type\": \"integer\"",
-							"        },",
-							"        \"depositpaid\": {",
-							"          \"type\": \"boolean\"",
-							"        },",
-							"        \"bookingdates\": {",
-							"          \"type\": \"object\",",
-							"          \"properties\": {",
-							"            \"checkin\": {",
-							"              \"type\": \"string\"",
-							"            },",
-							"            \"checkout\": {",
-							"              \"type\": \"string\"",
-							"            }",
-							"          },",
-							"          \"required\": [",
-							"            \"checkin\",",
-							"            \"checkout\"",
-							"          ]",
-							"        },",
-							"        \"additionalneeds\": {",
-							"          \"type\": \"string\"",
-							"        }",
-							"      },",
-							"      \"required\": [",
-							"        \"firstname\",",
-							"        \"lastname\",",
-							"        \"totalprice\",",
-							"        \"depositpaid\",",
-							"        \"bookingdates\",",
-							"        \"additionalneeds\"",
-							"      ]",
-							"    }",
-							"  },",
-							"  \"required\": [",
-							"    \"bookingid\",",
-							"    \"booking\"",
-							"  ]",
-							"};",
-							"",
-							"pm.response.to.have.jsonSchema(create_booking_API_schema);",
-							"",
-							"});",
-							"",
-							"",
-							"const responseJson = pm.response.json();",
-							"pm.test(\"validate booking info in GET Booking API Post update\", function(){",
-							"    pm.expect(responseJson.firstname).not.to.include(pm.environment.get(\"booking_firstName\"));",
-							"     pm.expect(responseJson.lastname).not.to.include(pm.environment.get(\"booking_lastName\"));",
-							"})"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "PUT",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					},
-					{
-						"key": "Accept",
-						"value": "application/json"
-					},
-					{
-						"key": "Cookie",
-						"value": "token={{tokenValue}}"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}"
-				},
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "getbooking_PostUpdate_GET",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"eval(pm.environment.get(\"commonTests\"))();",
-							"",
-							"",
-							"",
-							"pm.test(\"response schema validation for get_booking_postUpdate API\", function(){",
-							"",
-							"    const get_booking_postUpdate_API_schema= {",
+							"    const update_booking_API_schema= {",
 							"  \"type\": \"object\",",
 							"  \"properties\": {",
 							"    \"firstname\": {",
@@ -568,9 +405,34 @@
 							"  ]",
 							"};",
 							"",
-							"pm.response.to.have.jsonSchema(get_booking_postUpdate_API_schema);",
+							"pm.response.to.have.jsonSchema(update_booking_API_schema);",
 							"",
-							"});"
+							"});",
+							"",
+							"",
+							"const responseJson = pm.response.json();",
+							"pm.test(\"validate booking info in update Booking API Post update\", function(){",
+							"    pm.expect(responseJson.firstname).not.eql(pm.environment.get(\"booking_firstName\"));",
+							"     pm.expect(responseJson.lastname).not.eql(pm.environment.get(\"booking_lastName\"));",
+							"     pm.expect(responseJson.firstname).to.include(pm.environment.get(\"updated_firstname\"));",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const updatedFirstName = pm.variables.replaceIn(\"{{$randomFirstName}}\");",
+							"",
+							"pm.environment.set(\"updated_firstname\",updatedFirstName);",
+							"",
+							"console.log(updatedFirstName);",
+							"",
+							"const capture_reqBody = pm.variables. replaceIn(pm.request.body);",
+							"console.log(\"req Body :\",capture_reqBody);"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -578,21 +440,26 @@
 				}
 			],
 			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Cookie",
+						"value": "token={{tokenValue}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"firstname\" : \"{{updated_firstname}}\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}"
+				},
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		},
@@ -603,7 +470,66 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"eval(pm.environment.get(\"commonTests\"))();"
+							"eval(pm.environment.get(\"commonTests\"))();",
+							"",
+							"",
+							"",
+							"pm.test(\"response schema validation for partialUpdate_booking API\", function(){",
+							"",
+							"    const partialUpdate_booking_API_schema= {",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"firstname\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"lastname\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"totalprice\": {",
+							"      \"type\": \"integer\"",
+							"    },",
+							"    \"depositpaid\": {",
+							"      \"type\": \"boolean\"",
+							"    },",
+							"    \"bookingdates\": {",
+							"      \"type\": \"object\",",
+							"      \"properties\": {",
+							"        \"checkin\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"checkout\": {",
+							"          \"type\": \"string\"",
+							"        }",
+							"      },",
+							"      \"required\": [",
+							"        \"checkin\",",
+							"        \"checkout\"",
+							"      ]",
+							"    },",
+							"    \"additionalneeds\": {",
+							"      \"type\": \"string\"",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"firstname\",",
+							"    \"lastname\",",
+							"    \"totalprice\",",
+							"    \"depositpaid\",",
+							"    \"bookingdates\",",
+							"    \"additionalneeds\"",
+							"  ]",
+							"};",
+							"",
+							"pm.response.to.have.jsonSchema(partialUpdate_booking_API_schema);",
+							"",
+							"});",
+							"",
+							"",
+							"const responseJson = pm.response.json();",
+							"pm.test(\"validate booking info in partialUpdate_booking API Post update\", function(){",
+							"    pm.expect(responseJson.firstname).not.eql(pm.environment.get(\"booking_firstName\"));",
+							"    pm.expect(responseJson.lastname).not.eql(pm.environment.get(\"booking_lastName\"));",
+							"})"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -630,24 +556,12 @@
 					"mode": "raw",
 					"raw": "{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"{{$randomLastName}}\"\n}"
 				},
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		},
 		{
-			"name": "getbooking_PostPartialUpdate_GET",
+			"name": "getbooking_PostUpdate_GET",
 			"event": [
 				{
 					"listen": "test",
@@ -656,9 +570,10 @@
 							"eval(pm.environment.get(\"commonTests\"))();",
 							"",
 							"",
-							"pm.test(\"response schema validation for get_booking_partialUpdate API\", function(){",
 							"",
-							"    const get_booking_partialUpdate_API_schema= {",
+							"pm.test(\"response schema validation for get_booking API post updates\", function(){",
+							"",
+							"    const get_booking_API_schema_postupdate_schema= {",
 							"  \"type\": \"object\",",
 							"  \"properties\": {",
 							"    \"firstname\": {",
@@ -702,9 +617,16 @@
 							"  ]",
 							"};",
 							"",
-							"pm.response.to.have.jsonSchema(get_booking_partialUpdate_API_schema);",
+							"pm.response.to.have.jsonSchema(get_booking_API_schema_postupdate_schema);",
 							"",
-							"});"
+							"});",
+							"",
+							"",
+							"const responseJson = pm.response.json();",
+							"pm.test(\"validate booking info in get_booking_validation_postupdate API Post update\", function(){",
+							"    pm.expect(responseJson.firstname).not.eql(pm.environment.get(\"booking_firstName\"));",
+							"    pm.expect(responseJson.lastname).not.eql(pm.environment.get(\"booking_lastName\"));",
+							"})"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -714,19 +636,7 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		},
@@ -756,19 +666,7 @@
 						"value": "token={{tokenValue}}"
 					}
 				],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		},
@@ -779,9 +677,12 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"eval(pm.environment.get(\"commonTests\"))();",
+							"//eval(pm.environment.get(\"commonTests\"))();",
 							"",
-							""
+							" pm.test(\"Status code is 404\", function () {",
+							"    //pm.response.to.have.status(200);",
+							"    pm.expect(pm.response.code).to.be.oneOf([404]);",
+							"});"
 						],
 						"type": "text/javascript",
 						"packages": {}
@@ -791,19 +692,7 @@
 			"request": {
 				"method": "GET",
 				"header": [],
-				"url": {
-					"raw": "https://restful-booker.herokuapp.com/booking/{{booking_id}}",
-					"protocol": "https",
-					"host": [
-						"restful-booker",
-						"herokuapp",
-						"com"
-					],
-					"path": [
-						"booking",
-						"{{booking_id}}"
-					]
-				}
+				"url": "https://restful-booker.herokuapp.com/booking/{{booking_id}}"
 			},
 			"response": []
 		}
